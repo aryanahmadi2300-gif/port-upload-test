@@ -1,0 +1,17 @@
+# secrets — never commit
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*SERVERS*
+
+# local test output
+*.log
+*.tmp
+results/
+
+# system junk
+.DS_Store
+Thumbs.db
+desktop.ini
