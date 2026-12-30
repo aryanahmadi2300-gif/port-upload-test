@@ -1,0 +1,47 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  shellcheck:
+    name: lint and smoke test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Verify bash syntax
+        run: bash -n port-upload-test.sh
+
+      - name: Run shellcheck
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          shellcheck port-upload-test.sh
+
+      - name: Script is executable
+        run: test -x port-upload-test.sh
+
+      - name: Help screen works
+        run: ./port-upload-test.sh -h
+
+      - name: Missing arguments exit with code 2
+        run: |
+          set +e
+          ./port-upload-test.sh >/dev/null 2>&1
+          code=$?
+          set -e
+          test "$code" -eq 2 || { echo "expected exit 2, got $code"; exit 1; }
+
+      - name: Bad input is rejected
+        run: |
+          set +e
+          ./port-upload-test.sh -H example.com -p 443 -s abc >/dev/null 2>&1
+          code=$?
+          set -e
+          test "$code" -ne 0 || { echo "bad -s value should have failed"; exit 1; }
