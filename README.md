@@ -1,5 +1,8 @@
 # port-upload-test
 
+[![check](https://github.com/aryanahmadi2300-gif/port-upload-test/actions/workflows/check.yml/badge.svg)](https://github.com/aryanahmadi2300-gif/port-upload-test/actions/workflows/check.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Find out which of your server's ports are being throttled on upload.
 
 Carriers do not throttle a host — they throttle a **port**. The same server can
